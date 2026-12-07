@@ -24,6 +24,7 @@ public class EnemyAI : MonoBehaviour
     public int CurrentHealth { get; protected set; }
     public EnemyState State { get; protected set; } = EnemyState.Idle;
     public bool IsDead => State == EnemyState.Dead;
+    public event System.Action<EnemyAI> OnDeath;
 
     protected Rigidbody rb;
     protected float cooldownTimer = 0.5f;
@@ -234,6 +235,7 @@ public class EnemyAI : MonoBehaviour
         CharacterProgression.Instance?.AddXP(xpReward, enemyName);
         InventoryAndEquipment.Instance?.SpawnLootDrop(transform.position, enemyType);
         GameManager.Instance?.OnEnemyDefeated(this);
+        OnDeath?.Invoke(this);
         gameObject.SetActive(false);
     }
 }

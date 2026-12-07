@@ -4,7 +4,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.AI;
-using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -201,7 +200,6 @@ public static class SetupTestSceneTool
         dirLight.intensity = 1.25f;
         dirLight.shadows = LightShadows.Soft;
         lightObj.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
-        lightObj.AddComponent<UniversalAdditionalLightData>();
 
         GameObject cameraObj = new GameObject("Main Camera");
         cameraObj.tag = "MainCamera";
@@ -211,11 +209,6 @@ public static class SetupTestSceneTool
         mainCam.nearClipPlane = 0.3f;
         mainCam.farClipPlane = 1000f;
         mainCam.fieldOfView = 45f;
-
-        // URP Camera Data
-        UniversalAdditionalCameraData camData = cameraObj.AddComponent<UniversalAdditionalCameraData>();
-        camData.renderShadows = true;
-        camData.renderPostProcessing = false;
 
         // Domyślna bezpieczna pozycja izometryczna
         cameraObj.transform.position = new Vector3(0f, 11f, -22f);
